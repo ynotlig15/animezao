@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relógio Anime</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #1a1a2e;
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            transition: background-image 0.8s ease;
+        }
+
+        .clock-container {
+            text-align: center;
+            padding: 30px 50px;
+            border-radius: 20px;
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: opacity 0.4s ease, transform 0.2s ease;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .clock {
+            font-size: 80px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-shadow: 0 0 30px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.8);
+            color: #fff;
+        }
+
+        .date {
+            font-size: 22px;
+            margin-top: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
+            color: #f0f0f0;
+        }
+
+        .hint {
+            margin-top: 15px;
+            font-size: 14px;
+            opacity: 0.7;
+            letter-spacing: 1px;
+            color: #ddd;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+        }
+
+        @media (max-width: 600px) {
+            .clock {
+                font-size: 50px;
+            }
+            .clock-container {
+                padding: 20px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock-container" id="clockContainer">
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="date" id="date">Carregando...</div>
+        <div class="hint">🖱️ Clique para sumir/voltar • Duplo clique troca o fundo</div>
+    </div>
+
+    <script>
+        // ===================== SUAS 4 IMAGENS =====================
+        const wallpapers = [
+            'https://images7.alphacoders.com/494/494323.png',
+            'https://images8.alphacoders.com/129/thumb-1920-1294983.png',
+            'https://www.pixelstalk.net/wp-content/uploads/images1/Anime-Wallpaper-HD-Download.jpg',
+            'https://i.redd.it/my0e6ush9we71.jpg'
+        ];
+
+        // ===================== FUNÇÃO PARA TROCAR O FUNDO =====================
+        function changeBackground() {
+            const randomIndex = Math.floor(Math.random() * wallpapers.length);
+            const imgUrl = wallpapers[randomIndex];
+            document.body.style.backgroundImage = `url('${imgUrl}')`;
+            console.log('🖼️ Fundo trocado para:', imgUrl);
+        }
+
+        // Aplica um fundo imediatamente
+        changeBackground();
+
+        // Troca automaticamente a cada 15 segundos
+        setInterval(changeBackground, 15000);
+
+        // ===================== RELÓGIO DIGITAL =====================
+        function updateClock() {
+            const clockEl = document.getElementById('clock');
+            const dateEl = document.getElementById('date');
+            const now = new Date();
+
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            clockEl.textContent = `${hours}:${minutes}:${seconds}`;
+
+            const days = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+            const months = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+                'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+            ];
+            const dayOfWeek = days[now.getDay()];
+            const dayOfMonth = now.getDate();
+            const month = months[now.getMonth()];
+            const year = now.getFullYear();
+            dateEl.textContent = `${dayOfWeek}, ${dayOfMonth} de ${month} de ${year}`;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // ===================== CLIQUE: OPACIDADE (LOOP) =====================
+        const container = document.getElementById('clockContainer');
+        let currentOpacity = 1.0;
+
+        function handleClick() {
+            if (currentOpacity === 0) {
+                currentOpacity = 1;
+            } else {
+                currentOpacity = Math.max(0, currentOpacity - 0.15);
+            }
+            container.style.opacity = currentOpacity;
+        }
+
+        container.addEventListener('click', handleClick);
+
+        // ===================== DUPLO CLIQUE: TROCA O FUNDO =====================
+        container.addEventListener('dblclick', function(e) {
+            changeBackground();
+            container.style.transform = 'scale(0.96)';
+            setTimeout(() => {
+                container.style.transform = 'scale(1)';
+            }, 150);
+        });
+
+        console.log('✅ Relógio Anime carregado! Clique para sumir/voltar, duplo clique para trocar o fundo.');
+    </script>
+
+</body>
+</html>
