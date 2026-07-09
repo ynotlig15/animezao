@@ -82,7 +82,7 @@
     </div>
 
     <script>
-        // ===================== SUAS NOVAS IMAGENS =====================
+        // ===================== SUAS IMAGENS EM ORDEM =====================
         const wallpapers = [
             'https://wallpapercave.com/wp/wp14956921.webp',
             'https://wallpaperaccess.com/full/13644394.jpg',
@@ -103,25 +103,30 @@
             'https://backiee.com/static/wallpapers/1920x1080/456378.jpg',
             'https://backiee.com/static/wallpapers/3840x2160/464203.jpg',
             'https://backiee.com/static/wallpapers/3840x2160/457738.jpg',
-            'https://backiee.com/static/wallpapers/3840x2160/463886.jpg',  // repetida, mas tudo bem
+            'https://backiee.com/static/wallpapers/3840x2160/463886.jpg', // repetida
             'https://backiee.com/static/wallpapers/3840x2160/457743.jpg',
             'https://backiee.com/static/wallpapers/3840x2160/459461.jpg',
             'https://backiee.com/static/wallpapers/3840x2160/294984.jpg',
-            'https://backiee.com/static/wallpapers/1920x1080/453684.jpg'   // repetida
+            'https://backiee.com/static/wallpapers/1920x1080/453684.jpg'  // repetida
         ];
 
-        // ===================== FUNÇÃO PARA TROCAR O FUNDO =====================
+        let currentIndex = 0; // controla a posição atual na lista
+
+        // ===================== FUNÇÃO PARA TROCAR O FUNDO (PRÓXIMO EM ORDEM) =====================
         function changeBackground() {
-            const randomIndex = Math.floor(Math.random() * wallpapers.length);
-            const imgUrl = wallpapers[randomIndex];
+            // Pega a imagem atual baseada no índice
+            const imgUrl = wallpapers[currentIndex];
             document.body.style.backgroundImage = `url('${imgUrl}')`;
-            console.log('🖼️ Fundo trocado para:', imgUrl);
+            console.log(`🖼️ Fundo #${currentIndex + 1}:`, imgUrl);
+
+            // Avança para o próximo índice (volta ao 0 quando chegar ao fim)
+            currentIndex = (currentIndex + 1) % wallpapers.length;
         }
 
-        // Aplica um fundo imediatamente
+        // Aplica o primeiro fundo imediatamente
         changeBackground();
 
-        // Troca automaticamente a cada 15 segundos
+        // Troca automaticamente a cada 15 segundos (sempre em ordem)
         setInterval(changeBackground, 15000);
 
         // ===================== RELÓGIO DIGITAL =====================
@@ -164,16 +169,16 @@
 
         container.addEventListener('click', handleClick);
 
-        // ===================== DUPLO CLIQUE: TROCA O FUNDO =====================
+        // ===================== DUPLO CLIQUE: TROCA O FUNDO (PRÓXIMO EM ORDEM) =====================
         container.addEventListener('dblclick', function(e) {
-            changeBackground();
+            changeBackground(); // já avança para o próximo
             container.style.transform = 'scale(0.96)';
             setTimeout(() => {
                 container.style.transform = 'scale(1)';
             }, 150);
         });
 
-        console.log('✅ Relógio Anime carregado com suas imagens! Clique para sumir/voltar, duplo clique para trocar o fundo.');
+        console.log('✅ Relógio Anime carregado! As imagens serão exibidas em ordem.');
     </script>
 
 </body>
